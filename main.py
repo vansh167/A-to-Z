@@ -3,11 +3,8 @@ tasks = []
 
 while True:
     print("\n========== TODO APP ==========")
-    print("1. Add Task")
-    print("2. View Tasks")
-    print("3. Exit")
-
     choice = input("Enter your choice: ")
+
 
     if choice == "1":
         task = input("Enter your task: ")
@@ -28,3 +25,5 @@ while True:
 
     else:
         print("Invalid Choice!")
+
+
