@@ -1,41 +1,55 @@
-# import json
+import json
+import os
 
-# student = {
-#     "name": "Vansh",
-#     "age": 24
-# }
+FILE = "students.json"
 
-# json_data = json.dumps(student)
-# print(json_data)
+if not os.path.exists(FILE):
+    with open(FILE, "w") as file:
+        json.dump([], file)
+
+def add_student():
+    name = input("Enter student name")
+    age = int(input("Enter your age"))        
+    course = input("Enter course: ")
+
+    with open(FILE, "r") as file:
+        students = json.load(file)
+    students.append({
+        "name": name,
+        "age": age,
+        "course": course
+    })
+
+    with open(FILE, "w") as file:
+        json.dump(students, file, indent=4)
+
+    print("Student added successfully!")
+
+def view_students():
+    with open(FILE, "r") as file:
+        students = json.load(file)
+
+    for student in students:
+        print(student["name"], student["age"], student["course"])
 
 
-# import json
 
-# json_data = '{"name": "Vansh", "age": 23}'
+while True:
+    print("\n1. Add Student")
+    print("2. View Students")
+    print("3. Exit")
 
-# student = json.loads(json_data)
+    choice = input("Enter choice: ")
 
-# print(student)
-# print(type(student))
-# print(student["name"])
+    if choice == "1":
+        add_student()
 
-# import json
+    elif choice == "2":
+        view_students()
 
-# student = {
-#     "name": "Vansh",
-#     "age": 23,
-#     "course": "MCA"
-# }
+    elif choice == "3":
+        print("Goodbye!")
+        break
 
-# # Save data
-# with open("mydata.json", "w") as file:
-#     json.dump(student, file, indent=4)
-
-# print("Data saved successfully!")
-
-# # Read data
-# with open("mydata.json", "r") as file:
-#     data = json.load(file)
-
-# print("Student Name:", data["name"])
-# print("Course:", data["course"])
+    else:
+        print("Invalid choice!")        
